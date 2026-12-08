@@ -5,7 +5,7 @@ RUN apk add --no-cache openssl python3 make g++
 WORKDIR /app
 
 COPY package*.json ./
-RUN npm install && npm install tsconfig-paths
+RUN npm install --include=dev && npm install --save tsconfig-paths
 
 COPY prisma ./prisma
 COPY prisma.config.ts ./
