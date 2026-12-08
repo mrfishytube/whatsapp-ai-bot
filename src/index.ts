@@ -24,6 +24,7 @@ async function main() {
 
     // Start Express server + Views
     const app = express()
+    app.set("trust proxy", 1)
     app.set("view engine", "ejs")
     app.set("views", "./views")
     app.use("/static", express.static("public"))
@@ -46,6 +47,7 @@ async function main() {
         secret: process.env.SESSION_SECRET || "whatsapp-bot-secret-change-in-production",
         resave: false,
         saveUninitialized: false,
+        proxy: true,
         cookie: {
           maxAge: 24 * 60 * 60 * 1000, // 24 hours
           httpOnly: true,
