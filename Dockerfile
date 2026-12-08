@@ -49,7 +49,7 @@ WORKDIR /app
 RUN apk add --no-cache openssl
 
 COPY package*.json ./
-RUN npm ci --omit=dev && npm cache clean --force
+RUN npm install --omit=dev && npm cache clean --force
 
 # Copy the generated client rather than re-running `prisma generate`, which
 # would require the CLI (a devDependency) at runtime.
