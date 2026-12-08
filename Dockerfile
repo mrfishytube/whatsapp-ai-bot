@@ -22,5 +22,6 @@ ENV NODE_ENV=production
 ENV PORT=3000
 EXPOSE 3000
 
-CMD ["sh", "-c", "npx prisma db push && npx ts-node -r tsconfig-paths/register src/index.ts"]
+CMD ["sh", "-c", "npx prisma db push --accept-data-loss && npx ts-node -r tsconfig-paths/register src/index.ts"]
+
 
