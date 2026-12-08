@@ -19,7 +19,8 @@ FROM base AS deps
 RUN npm install
 # Generate the Prisma client at build time so the image never needs network
 # access on first boot.
-RUN npx prisma generate
+RUN DATABASE_URL="postgresql://dummy:dummy@localhost:5432/dummy" npx prisma generate
+
 
 # ---------------------------------------------------------------------------
 # dev — hot reload. Source is bind-mounted by docker compose, so nodemon sees
