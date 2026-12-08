@@ -16,7 +16,7 @@ COPY prisma.config.ts ./
 # deps — full dependency tree, including devDependencies (ts-node, nodemon).
 # ---------------------------------------------------------------------------
 FROM base AS deps
-RUN npm ci
+RUN npm install
 # Generate the Prisma client at build time so the image never needs network
 # access on first boot.
 RUN npx prisma generate
