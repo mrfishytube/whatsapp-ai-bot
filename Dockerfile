@@ -5,7 +5,7 @@ RUN apk add --no-cache openssl python3 make g++
 WORKDIR /app
 
 COPY package*.json ./
-RUN npm install --include=dev && npm install --save-dev tsc-alias
+RUN npm install --include=dev
 
 COPY prisma ./prisma
 COPY prisma.config.ts ./
@@ -16,11 +16,10 @@ COPY src ./src
 COPY views ./views
 COPY public ./public
 
-RUN npm run build && npx tsc-alias
 RUN mkdir -p /app/logs /app/auth_info_baileys
 
 ENV NODE_ENV=production
 ENV PORT=3000
 EXPOSE 3000
 
-CMD ["node", "build/index.js"]
+CMD ["npm", "start"]
